@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحتي الشخصية</title>
+
+  <!-- الخط العربي من Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+
+  <!-- ========== CSS: هذا الجزء مسؤول عن الألوان والتصميم ========== -->
+  <style>
+    :root {
+      --bg: #eef3f6;        /* لون الخلفية */
+      --card: #ffffff;      /* لون البطاقات */
+      --ink: #12232e;       /* لون النص */
+      --muted: #5b6f7c;     /* لون النص الخفيف */
+      --accent: #0b6e8a;    /* اللون الرئيسي، غيّره لأي لون تحبه */
+      --line: #d5e0e6;      /* لون الخطوط */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    /* ----- الرأس: الاسم والصورة ----- */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      font-weight: 800;
+    }
+
+    /* إذا تريد صورتك الحقيقية، استخدم <img class="avatar" src="photo.jpg"> */
+    img.avatar { object-fit: cover; }
+
+    h1 { margin: 0; font-size: 2rem; font-weight: 800; }
+    header p { margin: 0; color: var(--muted); }
+
+    /* ----- الأقسام ----- */
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    ul { margin: 0; padding-inline-start: 22px; }
+
+    /* ----- الجدول ----- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th { color: var(--muted); font-weight: 500; }
+
+    /* ----- الروابط ----- */
+    a { color: var(--accent); font-weight: 500; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    /* ----- النموذج ----- */
+    label { display: block; margin-bottom: 4px; font-weight: 500; }
+
+    input, textarea {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #09586f; }
+
+    #thanks { margin: 12px 0 0; color: var(--accent); font-weight: 500; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* للشاشات الصغيرة (الموبايل) */
+    @media (max-width: 520px) {
+      header { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<!-- ========== HTML: هذا الجزء هو محتوى الصفحة ========== -->
+<body>
+  <div class="wrap">
+
+    <!-- الرأس -->
+    <header>
+      <!-- غيّر الحرف "أ" لأول حرف من اسمك -->
+      <div class="avatar" aria-hidden="true">أ</div>
+      <div>
+        <!-- غيّر الاسم هنا -->
+        <h1>اسمك هنا</h1>
+        <p>متعلم برمجة · موصل، العراق</p>
+      </div>
+    </header>
+
+    <!-- نبذة -->
+    <section>
+      <h2>نبذة عني</h2>
+      <p>
+        مرحبا، أني أتعلم تطوير المواقع. هذه أول صفحة أسويها بـ HTML
+        وأرفعها على GitHub. هدفي أبني مشاريع صغيرة وأطورها كل يوم.
+      </p>
+    </section>
+
+    <!-- المهارات والهوايات -->
+    <section>
+      <h2>اهتماماتي</h2>
+      <ul>
+        <li>تعلم HTML و CSS</li>
+        <li>بناء مواقع بسيطة</li>
+        <li>القراءة عن التقنية</li>
+      </ul>
+    </section>
+
+    <!-- جدول التعلم -->
+    <section>
+      <h2>خطتي للتعلم</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المهارة</th>
+            <th>المستوى</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML</td><td>مبتدئ</td><td>أتعلمها الآن</td></tr>
+          <tr><td>CSS</td><td>مبتدئ</td><td>الخطوة الجاية</td></tr>
+          <tr><td>JavaScript</td><td>-</td><td>بعدين</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- الروابط -->
+    <section>
+      <h2>روابطي</h2>
+      <ul>
+        <!-- غيّر الرابط لاسم حسابك -->
+        <li><a href="https://github.com/engamjedr1-cloud">حسابي على GitHub</a></li>
+        <li><a href="https://www.freecodecamp.org">موقع freeCodeCamp للتعلم</a></li>
+      </ul>
+    </section>
+
+    <!-- نموذج التواصل -->
+    <section>
+      <h2>تواصل معي</h2>
+      <form id="contact">
+        <!-- مفتاح Web3Forms: هو الذي يوصل الرسائل لإيميلك -->
+        <input type="hidden" name="access_key" value="837e64e4-d90b-4622-8078-b17ec61c0f53">
+        <input type="hidden" name="subject" value="رسالة جديدة من صفحتي الشخصية">
+        <!-- خانة مخفية لمنع الرسائل المزعجة، لا تحذفها -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">الإيميل</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="msg">الرسالة</label>
+        <textarea id="msg" name="message" rows="4" required></textarea>
+
+        <button type="submit">أرسل الرسالة</button>
+        <p id="thanks" role="status" hidden></p>
+      </form>
+    </section>
+
+    <footer>صنعتها بيدي · 2026</footer>
+  </div>
+
+  <!-- ========== JavaScript: يرسل النموذج لـ Web3Forms بدون ما يطلع من الصفحة ========== -->
+  <script>
+    const form = document.getElementById("contact");
+    const note = document.getElementById("thanks");
+    const btn = form.querySelector("button");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();                       // يمنع تحديث الصفحة
+      btn.disabled = true;
+      btn.textContent = "جاري الإرسال...";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          note.textContent = "وصلت رسالتك، شكرا لك!";
+          form.reset();
+        } else {
+          note.textContent = "ما انرسلت الرسالة، جرّب مرة ثانية.";
+        }
+      } catch (err) {
+        note.textContent = "صار خطأ بالاتصال، تأكد من الإنترنت وجرّب مرة ثانية.";
+      }
+
+      note.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "أرسل الرسالة";
+    });
+  </script>
+</body>
+</html>
